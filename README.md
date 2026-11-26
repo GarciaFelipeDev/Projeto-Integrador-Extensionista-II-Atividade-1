@@ -52,7 +52,7 @@ cp .env.example .env
 Conteúdo padrão:
 
 ```env
-PORT=3001
+PORT=3333
 APP_NAME=ConectaDoa
 ```
 
@@ -62,7 +62,7 @@ APP_NAME=ConectaDoa
 npm run api
 ```
 
-A API ficará disponível em `http://localhost:3001` com a rota `GET /api/health`.
+A API ficará disponível em `http://localhost:3333` com a rota `GET /api/health`.
 
 5. **Inicie o frontend com Vite+ (Terminal 2):**
 
@@ -74,12 +74,12 @@ _(Ou diretamente com `vp dev`.)_
 
 6. **Acesse no navegador:**
 
-Abra [http://localhost:5173](http://localhost:5173). O proxy configurado em `vite.config.ts` encaminha `/api` para `http://localhost:3001`, exibindo na página inicial **`Status da API: ok`** com data e hora da verificação.
+Abra [http://localhost:5173](http://localhost:5173). O proxy configurado em `vite.config.ts` encaminha `/api` para `http://localhost:3333`, exibindo na página inicial **`Status da API: ok`** com data e hora da verificação.
 
 ## Comandos úteis
 
 - `npm run dev` — inicia o servidor de desenvolvimento Vite+ (`http://localhost:5173`)
-- `npm run api` — inicia a API Express (`http://localhost:3001`)
+- `npm run api` — inicia a API Express (`http://localhost:3333`)
 - `npm run build` — gera o build de produção com Vite+
 - `npx vp check` — executa verificação de formatação e lint do Vite+
 
@@ -91,7 +91,7 @@ Abra [http://localhost:5173](http://localhost:5173). O proxy configurado em `vit
 ├── .gitignore          # Ignora .env, node_modules, dist, etc.
 ├── index.html          # Página HTML principal
 ├── package.json        # Dependências e scripts (dev, api, build, preview)
-├── vite.config.ts      # Configuração Vite+ e proxy /api -> localhost:3001
+├── vite.config.ts      # Configuração Vite+ e proxy /api -> localhost:3333
 ├── server/
 │   └── index.js        # API Express com GET /api/health
 └── src/
