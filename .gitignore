@@ -16,6 +16,9 @@ dist-ssr
 .env
 !.env.example
 
+# Backup do banco (contém dados pessoais)
+backup*.sql
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

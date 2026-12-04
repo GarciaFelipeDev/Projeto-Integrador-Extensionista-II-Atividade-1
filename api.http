@@ -1,0 +1,79 @@
+### 1. Saúde da API (pública — deve responder 200)
+GET http://localhost:3333/api/health
+
+### 2. Sem token: deve responder 401 ("Token ausente")
+POST http://localhost:3333/api/doadores
+Content-Type: application/json
+
+{ "nome": "Teste sem token" }
+
+### 3. Login com senha errada: deve responder 401 ("E-mail ou senha inválidos")
+POST http://localhost:3333/api/auth/login
+Content-Type: application/json
+
+{ "email": "voluntario@exemplo.com", "senha": "errada" }
+
+### 4. Login com e-mail inexistente: deve responder 401 ("E-mail ou senha inválidos")
+POST http://localhost:3333/api/auth/login
+Content-Type: application/json
+
+{ "email": "naoexiste@exemplo.com", "senha": "conectadoa123" }
+
+### 5. Login sem senha: deve responder 400 ("Informe e-mail e senha")
+POST http://localhost:3333/api/auth/login
+Content-Type: application/json
+
+{ "email": "voluntario@exemplo.com" }
+
+### 6. Login correto: guarda o token na variável "login" (deve responder 200)
+# @name login
+POST http://localhost:3333/api/auth/login
+Content-Type: application/json
+
+{ "email": "voluntario@exemplo.com", "senha": "conectadoa123" }
+
+###
+@token = {{login.response.body.token}}
+
+### 7. Listar doadores com token: deve responder 200
+GET http://localhost:3333/api/doadores
+Authorization: Bearer {{token}}
+
+### 8. Cadastrar doador com token: deve responder 201
+POST http://localhost:3333/api/doadores
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Doador do teste",
+  "email": "teste@exemplo.com",
+  "telefone": "(14) 99999-1234",
+  "tipo_doador": "pessoa_fisica"
+}
+
+### 9. Token adulterado: deve responder 401 ("Token inválido ou expirado")
+GET http://localhost:3333/api/doadores
+Authorization: Bearer {{token}}x
+
+### 10. Listar catálogo de itens com token: deve responder 200
+GET http://localhost:3333/api/itens
+Authorization: Bearer {{token}}
+
+### 11. Listar doações com token: deve responder 200
+GET http://localhost:3333/api/doacoes
+Authorization: Bearer {{token}}
+
+### 12. Registrar doação com vários itens: deve responder 201
+POST http://localhost:3333/api/doacoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "id_doador": 1,
+  "data_doacao": "2026-12-04",
+  "observacao": "Doação de teste via api.http",
+  "itens": [
+    { "id_item": 1, "quantidade": 3 },
+    { "id_item": 5, "quantidade": 2 }
+  ]
+}
