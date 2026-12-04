@@ -1,5 +1,5 @@
--- ConectaDoa (Marília/SP) · Projeto Integrador Extensionista II · Atividade 2
--- Schema relacional completo para gestão de doações, campanhas, estoque, famílias e entregas.
+-- ConectaDoa (Marília/SP) · Projeto Integrador Extensionista II · MVP Local
+-- Schema relacional completo para gestão de usuários, doações, campanhas, estoque, famílias e entregas.
 -- Conformidade LGPD: armazena apenas dados pessoais estritamente necessários à operação da ONG
 -- (sem CPF e sem endereço completo desnecessário).
 
@@ -11,6 +11,18 @@ CREATE DATABASE conectadoa
   COLLATE utf8mb4_unicode_ci;
 
 USE conectadoa;
+
+-- ============================================================================
+-- 0. USUARIO
+-- Contas de acesso ao sistema (autenticação via JWT e senha armazenada como hash bcrypt).
+-- ============================================================================
+CREATE TABLE usuario (
+  id_usuario INT AUTO_INCREMENT PRIMARY KEY,
+  nome VARCHAR(100) NOT NULL,
+  email VARCHAR(100) NOT NULL UNIQUE,
+  senha_hash CHAR(60) NOT NULL,
+  criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
 
 -- ============================================================================
 -- 1. DOADOR
